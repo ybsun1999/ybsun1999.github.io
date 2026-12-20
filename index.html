@@ -792,6 +792,44 @@ License: SIL-1.1
  OTHER DEALINGS IN THE FONT SOFTWARE.
 
 */
+  
+.authors a{color:#315d96;text-decoration:underline;text-decoration-color:#b8cbe3;text-underline-offset:.18em}
+.authors a:hover,.authors a:focus-visible{color:var(--hover);text-decoration-color:currentColor}
+.collaborator-list{list-style:none;margin:1.7rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,3rem)}
+.collaborator-list li{display:flex;flex-direction:column;align-items:flex-start;padding:1.05rem 0 .9rem;border-top:1px solid var(--line)}
+.co-name{display:inline-flex;align-items:baseline;gap:.4rem;font-weight:600;font-size:1.04rem;line-height:1.55;letter-spacing:-.018em;color:var(--ink)}
+a.co-name{color:var(--blue)}
+a.co-name svg{flex-shrink:0;align-self:center;opacity:.78}
+a.co-name:hover,a.co-name:focus-visible,.co-papers:hover:enabled,.co-papers:focus-visible,.co-filter button:hover{color:var(--hover);text-decoration:underline;text-underline-offset:.22em}
+.co-papers{display:inline-flex;align-items:center;gap:.42rem;padding:.28rem 0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.co-papers:disabled{cursor:default}
+.co-papers svg{color:#627d9c}
+.co-filter:not([hidden]){display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1rem;padding:.75rem 1rem;background:#f3f7fd;color:var(--text);font-size:.92rem}
+.co-filter button{color:var(--blue);font-weight:600}
+@media(min-width:1001px) and (max-width:1280px){
+  html[lang=en] #nav{gap:clamp(.72rem,calc(4.4vw - 2rem),1.45rem)}
+  html[lang=en] #nav a{font-size:.91rem}
+}
+@media(max-width:920px){
+  .collaborator-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.2rem}
+}
+@media(max-width:565px){
+  .collaborator-list{margin-top:1.25rem;column-gap:1rem}
+  .collaborator-list li{padding:.86rem 0 .66rem}
+  .co-name{gap:.24rem;font-size:.92rem}
+  .co-name svg{width:.8rem;height:.8rem}
+  .co-papers{font-size:.84rem;min-height:2rem}
+  .co-filter:not([hidden]){font-size:.88rem}
+}
+@media(max-width:339px){
+  .collaborator-list{grid-template-columns:1fr}
+  .collaborator-list li{flex-direction:row;align-items:center;justify-content:space-between;gap:.4rem}
+}
+@media print{
+  .collaborator-list li{break-inside:avoid}
+  .co-filter,.co-filter:not([hidden]),.co-name svg{display:none}
+  a.co-name,.authors a{color:inherit;text-decoration:none}
+}
   </style>
   <script>document.documentElement.classList.add("js");if(new URLSearchParams(location.search).get("lang")==="zh")location.replace("zh/"+location.hash);</script>
 </head>
@@ -806,6 +844,7 @@ License: SIL-1.1
       <nav aria-label="Main navigation" data-zh="主导航" data-en="Main navigation" id="nav">
         <a href="#home"><span class="en" lang="en">Home</span></a>
 <a href="#publications"><span class="en" lang="en">Publications</span></a>
+<a href="#collaborators"><span class="en" lang="en">Collaborators</span></a>
 <a href="#talks"><span class="en" lang="en">Talks</span></a>
 <a href="#teaching"><span class="en" lang="en">Teaching &amp; Service</span></a>
 <a href="#background"><span class="en" lang="en">Background</span></a>
@@ -838,7 +877,7 @@ License: SIL-1.1
     <section id="publications" class="section" aria-labelledby="publications-title">
       <div class="wrap">
         <div class="pub-header">
-          <h2 id="publications-title"><span class="en" lang="en">Publications</span></h2>
+          <h2 id="publications-title" tabindex="-1"><span class="en" lang="en">Publications</span></h2>
           <div class="filters" role="group" aria-label="Publication type" data-zh="论文类型" data-en="Publication type"><button type="button" data-type="all" aria-pressed="true" aria-controls="papers"><span class="en" lang="en">All</span><span class="count">27</span></button><button type="button" data-type="journal" aria-pressed="false" aria-controls="papers"><span class="en" lang="en">Journals</span><span class="count">18</span></button><button type="button" data-type="preprint" aria-pressed="false" aria-controls="papers"><span class="en" lang="en">Preprints</span><span class="count">9</span></button></div>
           <div class="searchbar">
             <label class="search"><svg aria-hidden="true" class="icon i-search" width="19" height="19" viewBox="0 0 24 24"><use href="#i-search"/></svg>
@@ -850,11 +889,12 @@ License: SIL-1.1
           </div>
         </div>
         <div id="results-count" class="sr-only" role="status"></div>
+        <div class="co-filter" id="co-filter" hidden><span></span><button id="clear-coauthor" type="button" aria-controls="papers">Clear filters</button></div>
         <div id="papers"><article class="paper" data-kind="journal" data-year="2026" data-doi="10.1109/TIT.2026.3762579">
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3762579" target="_blank" rel="noopener noreferrer">Optimal Reconstruction Codes, Exact Trade-off, and Efficient List Reconstruction for Multiple Burst Errors</a></h3>
-          <p class="authors">Wenjun Yu, <strong>Yubo Sun</strong>, Zixiang Xu, Gennian Ge, Moshe Schwartz</p>
+          <p class="authors"><a href="https://xidian-zju-ustc.github.io/wenjunyu-homepage/" target="_blank" rel="noopener noreferrer">Wenjun Yu</a>, <strong>Yubo Sun</strong>, <a href="https://zjwyz.github.io/zixiangxu/index.html" target="_blank" rel="noopener noreferrer">Zixiang Xu</a>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a>, <a href="https://www.ece.mcmaster.ca/~schwam10/" target="_blank" rel="noopener noreferrer">Moshe Schwartz</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>Early Access</p>
             <span class="submitted">
@@ -872,7 +912,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3730553" target="_blank" rel="noopener noreferrer">Efficient Reconstruction of Sequences Distorted by Multiple (<i>t</i>, <i>s</i>)-Bursts</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Zhiqiang Li, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, Zhiqiang Li, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(11), 8288–8301</p>
             <span class="submitted">
@@ -890,7 +930,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3706058" target="_blank" rel="noopener noreferrer">Correcting One Deletion and One Substitution With a Constant Number of Reads</a></h3>
-          <p class="authors">Yuling Li, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors">Yuling Li, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(9), 6558–6578</p>
             <span class="submitted">
@@ -908,7 +948,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3694157" target="_blank" rel="noopener noreferrer">Reconstruction Codes for Deletions and Insertions: Connection, Distinction, and Construction</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(7), 4739–4750</p>
             <span class="submitted">
@@ -926,7 +966,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3696242" target="_blank" rel="noopener noreferrer">Criss-Cross Deletion Correcting Codes: Optimal Constructions With Efficient Decoders</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(7), 4648–4660</p>
             <span class="submitted">
@@ -944,7 +984,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3688516" target="_blank" rel="noopener noreferrer">Binary Reconstruction Codes for Correcting One Deletion and One Substitution</a></h3>
-          <p class="authors">Yuling Li, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors">Yuling Li, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(6), 3733–3752</p>
             <span class="submitted">
@@ -962,7 +1002,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2025.3607876" target="_blank" rel="noopener noreferrer">Codes Correcting Two Bursts of Exactly <i>b</i> Deletions</a></h3>
-          <p class="authors">Zuo Ye, <strong>Yubo Sun</strong>, Wenjun Yu, Gennian Ge, Ohad Elishco</p>
+          <p class="authors"><a href="https://faculty.xidian.edu.cn/yezuo/en/index.htm" target="_blank" rel="noopener noreferrer">Zuo Ye</a>, <strong>Yubo Sun</strong>, <a href="https://xidian-zju-ustc.github.io/wenjunyu-homepage/" target="_blank" rel="noopener noreferrer">Wenjun Yu</a>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a>, <a href="https://sites.google.com/view/ohad-elishco" target="_blank" rel="noopener noreferrer">Ohad Elishco</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(4), 2083–2098</p>
             <span class="submitted">
@@ -980,7 +1020,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3655098" target="_blank" rel="noopener noreferrer">Correcting Bursty/Localized Deletions: A New Error-Position-Estimation Code</a></h3>
-          <p class="authors">Zuo Ye, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><a href="https://faculty.xidian.edu.cn/yezuo/en/index.htm" target="_blank" rel="noopener noreferrer">Zuo Ye</a>, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(3), 1667–1682</p>
             <span class="submitted">
@@ -998,7 +1038,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2026.3655368" target="_blank" rel="noopener noreferrer">Correcting Errors Through Partitioning and Burst-Deletion Correction</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(3), 1654–1666</p>
             <span class="submitted">
@@ -1016,7 +1056,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2025.3646448" target="_blank" rel="noopener noreferrer">On the Fixed-Length-Burst Levenshtein Ball With Unit Radius</a></h3>
-          <p class="authors">Yuanxiao Xi, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors">Yuanxiao Xi, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(2), 1133–1141</p>
             <span class="submitted">
@@ -1034,7 +1074,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2025.3633899" target="_blank" rel="noopener noreferrer">Sequence Reconstruction Under Channels With Multiple Bursts of Insertions or Deletions</a></h3>
-          <p class="authors">Zhaojun Lan, <strong>Yubo Sun</strong>, Wenjun Yu, Gennian Ge</p>
+          <p class="authors">Zhaojun Lan, <strong>Yubo Sun</strong>, <a href="https://xidian-zju-ustc.github.io/wenjunyu-homepage/" target="_blank" rel="noopener noreferrer">Wenjun Yu</a>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>72(1), 315–330</p>
             <span class="submitted">
@@ -1052,7 +1092,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2612.20852" target="_blank" rel="noopener noreferrer">Perfect Matchings and Trifferent Codes</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2612.20852</p>
         </div>
         <div class="pub-actions">
@@ -1063,7 +1103,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2612.19931" target="_blank" rel="noopener noreferrer">Optimal <i>t</i>-Burst Edit Correcting Codes</a></h3>
-          <p class="authors">Zuo Ye, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><a href="https://faculty.xidian.edu.cn/yezuo/en/index.htm" target="_blank" rel="noopener noreferrer">Zuo Ye</a>, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2612.19931</p>
         </div>
         <div class="pub-actions">
@@ -1074,7 +1114,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2611.34447" target="_blank" rel="noopener noreferrer">Optimal (1, 1)-Criss-Cross Deletion-Correcting Codes with Linear-Time Encoder and Decoder</a></h3>
-          <p class="authors">Zhiqiang Li, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors">Zhiqiang Li, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2611.34447</p>
         </div>
         <div class="pub-actions">
@@ -1085,7 +1125,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2609.24575" target="_blank" rel="noopener noreferrer">Single-Fragment Forensic Coding via Multidimensional Cyclically Permutable Codes</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Yijun Zhang, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, Yijun Zhang, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2609.24575</p>
         </div>
         <div class="pub-actions">
@@ -1096,7 +1136,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2607.26376" target="_blank" rel="noopener noreferrer">Polynomially Improved Lower Bounds for Trifferent Codes via Locally Sparse 3-Uniform Hypergraphs</a></h3>
-          <p class="authors">Xuejiao Han, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors">Xuejiao Han, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2607.26376</p>
         </div>
         <div class="pub-actions">
@@ -1107,7 +1147,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2606.25822" target="_blank" rel="noopener noreferrer">Extremal Deletion-Ball Intersections under Run-Count and Lower-Order Deletion-Ball Intersection Constraints</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2606.25822</p>
         </div>
         <div class="pub-actions">
@@ -1118,7 +1158,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2606.22344" target="_blank" rel="noopener noreferrer">Random Reed–Solomon Codes Correcting Permutations, Insertions, and Deletions over Polynomial-Size Alphabets</a></h3>
-          <p class="authors">Yijun Zhang, <strong>Yubo Sun</strong>, Xiande Zhang, Gennian Ge</p>
+          <p class="authors">Yijun Zhang, <strong>Yubo Sun</strong>, <a href="https://faculty.ustc.edu.cn/zhangxiande/en/index.htm" target="_blank" rel="noopener noreferrer">Xiande Zhang</a>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2606.22344</p>
         </div>
         <div class="pub-actions">
@@ -1129,7 +1169,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2606.15379" target="_blank" rel="noopener noreferrer">New bounds for covering codes under insertions or deletions</a></h3>
-          <p class="authors">Chengfei Xie, <strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><a href="https://faculty.xidian.edu.cn/XIECHENGFEI/en/index.htm" target="_blank" rel="noopener noreferrer">Chengfei Xie</a>, <strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2606.15379</p>
         </div>
         <div class="pub-actions">
@@ -1140,7 +1180,7 @@ License: SIL-1.1
         <div class="pub-year">2026</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://arxiv.org/abs/2602.01151" target="_blank" rel="noopener noreferrer">On the Palindromic/Reverse-Complement Duplication Correcting Codes</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <p class="venue"><i>arXiv</i><span class="pub-sep">·</span>2602.01151</p>
         </div>
         <div class="pub-actions">
@@ -1151,7 +1191,7 @@ License: SIL-1.1
         <div class="pub-year">2025</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2025.3573960" target="_blank" rel="noopener noreferrer">Bounds and Constructions of ℓ-Read Codes Under the Hamming Metric</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>71(8), 5868–5883</p>
             <span class="submitted">
@@ -1169,7 +1209,7 @@ License: SIL-1.1
         <div class="pub-year">2025</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2025.3530506" target="_blank" rel="noopener noreferrer">Codes for Correcting a Burst of Edits Using Weighted-Summation VT Sketch</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>71(3), 1631–1646</p>
             <span class="submitted">
@@ -1187,7 +1227,7 @@ License: SIL-1.1
         <div class="pub-year">2025</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2025.3531915" target="_blank" rel="noopener noreferrer">Asymptotically Optimal Codes for (<i>t</i>, <i>s</i>)-Burst Error</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Ziyang Lu, Yiwei Zhang, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://faculty.sdu.edu.cn/zhangyiwei1/en/xsxx/992756/content/158402.htm" target="_blank" rel="noopener noreferrer">Ziyang Lu</a>, <a href="https://faculty.sdu.edu.cn/zhangyiwei1/en/index/992742/list/index.htm" target="_blank" rel="noopener noreferrer">Yiwei Zhang</a>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>71(3), 1570–1584</p>
             <span class="submitted">
@@ -1205,7 +1245,7 @@ License: SIL-1.1
         <div class="pub-year">2024</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2024.3445929" target="_blank" rel="noopener noreferrer">Binary Codes for Correcting Two Edits</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>70(10), 6877–6898</p>
             <span class="submitted">
@@ -1223,7 +1263,7 @@ License: SIL-1.1
         <div class="pub-year">2023</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2023.3250459" target="_blank" rel="noopener noreferrer">Sequence Reconstruction Under Single-Burst-Insertion/Deletion/Edit Channel</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Yuanxiao Xi, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, Yuanxiao Xi, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>69(7), 4466–4483</p>
             <span class="submitted">
@@ -1241,7 +1281,7 @@ License: SIL-1.1
         <div class="pub-year">2023</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2023.3257174" target="_blank" rel="noopener noreferrer">Improved Constructions of Permutation and Multi-Permutation Codes Correcting a Burst of Stable Deletions</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Yiwei Zhang, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://faculty.sdu.edu.cn/zhangyiwei1/en/index/992742/list/index.htm" target="_blank" rel="noopener noreferrer">Yiwei Zhang</a>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>69(7), 4429–4441</p>
             <span class="submitted">
@@ -1259,7 +1299,7 @@ License: SIL-1.1
         <div class="pub-year">2023</div>
         <div class="entry" lang="en">
           <h3><a class="paper-title" href="https://doi.org/10.1109/TIT.2022.3226296" target="_blank" rel="noopener noreferrer">Correcting Two-Deletion With a Constant Number of Reads</a></h3>
-          <p class="authors"><strong>Yubo Sun</strong>, Gennian Ge</p>
+          <p class="authors"><strong>Yubo Sun</strong>, <a href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge</a></p>
           <div class="publication-details">
             <p class="venue"><i>IEEE Transactions on Information Theory</i><span class="pub-sep">·</span>69(5), 2969–2982</p>
             <span class="submitted">
@@ -1280,6 +1320,45 @@ License: SIL-1.1
           <button type="button" id="reset"><span class="en" lang="en">Clear all filters</span></button>
         </div>
         <div id="more-box" hidden><button type="button" id="more" aria-controls="papers" aria-expanded="false"><span></span><svg aria-hidden="true" class="icon i-chevron" width="18" height="18" viewBox="0 0 24 24"><use href="#i-chevron"/></svg></button></div>
+      </div>
+    </section>
+    <section id="collaborators" class="section" aria-labelledby="collaborators-title">
+      <div class="wrap">
+        <h2 id="collaborators-title"><span class="en" lang="en">Collaborators</span></h2>
+        <ul class="collaborator-list" aria-label="Collaborators by surname">
+          <li><a class="co-name" lang="en" href="https://sites.google.com/view/ohad-elishco" target="_blank" rel="noopener noreferrer">Ohad Elishco<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Ohad Elishco" aria-label="Show 1 joint paper with Ohad Elishco" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><a class="co-name" lang="en" href="https://imis.xidian.edu.cn/info/1050/2802.htm" target="_blank" rel="noopener noreferrer">Gennian Ge<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Gennian Ge" aria-label="Show 27 joint papers with Gennian Ge" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>27 joint papers</button></li>
+          <li><span class="co-name" lang="en">Xuejiao Han</span>
+            <button class="co-papers" type="button" data-author="Xuejiao Han" aria-label="Show 1 joint paper with Xuejiao Han" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><span class="co-name" lang="en">Zhaojun Lan</span>
+            <button class="co-papers" type="button" data-author="Zhaojun Lan" aria-label="Show 1 joint paper with Zhaojun Lan" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><span class="co-name" lang="en">Yuling Li</span>
+            <button class="co-papers" type="button" data-author="Yuling Li" aria-label="Show 2 joint papers with Yuling Li" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>2 joint papers</button></li>
+          <li><span class="co-name" lang="en">Zhiqiang Li</span>
+            <button class="co-papers" type="button" data-author="Zhiqiang Li" aria-label="Show 2 joint papers with Zhiqiang Li" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>2 joint papers</button></li>
+          <li><a class="co-name" lang="en" href="https://faculty.sdu.edu.cn/zhangyiwei1/en/xsxx/992756/content/158402.htm" target="_blank" rel="noopener noreferrer">Ziyang Lu<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Ziyang Lu" aria-label="Show 1 joint paper with Ziyang Lu" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><a class="co-name" lang="en" href="https://www.ece.mcmaster.ca/~schwam10/" target="_blank" rel="noopener noreferrer">Moshe Schwartz<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Moshe Schwartz" aria-label="Show 1 joint paper with Moshe Schwartz" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><span class="co-name" lang="en">Yuanxiao Xi</span>
+            <button class="co-papers" type="button" data-author="Yuanxiao Xi" aria-label="Show 2 joint papers with Yuanxiao Xi" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>2 joint papers</button></li>
+          <li><a class="co-name" lang="en" href="https://faculty.xidian.edu.cn/XIECHENGFEI/en/index.htm" target="_blank" rel="noopener noreferrer">Chengfei Xie<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Chengfei Xie" aria-label="Show 1 joint paper with Chengfei Xie" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><a class="co-name" lang="en" href="https://zjwyz.github.io/zixiangxu/index.html" target="_blank" rel="noopener noreferrer">Zixiang Xu<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Zixiang Xu" aria-label="Show 1 joint paper with Zixiang Xu" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><a class="co-name" lang="en" href="https://faculty.xidian.edu.cn/yezuo/en/index.htm" target="_blank" rel="noopener noreferrer">Zuo Ye<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Zuo Ye" aria-label="Show 3 joint papers with Zuo Ye" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>3 joint papers</button></li>
+          <li><a class="co-name" lang="en" href="https://xidian-zju-ustc.github.io/wenjunyu-homepage/" target="_blank" rel="noopener noreferrer">Wenjun Yu<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Wenjun Yu" aria-label="Show 3 joint papers with Wenjun Yu" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>3 joint papers</button></li>
+          <li><a class="co-name" lang="en" href="https://faculty.ustc.edu.cn/zhangxiande/en/index.htm" target="_blank" rel="noopener noreferrer">Xiande Zhang<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Xiande Zhang" aria-label="Show 1 joint paper with Xiande Zhang" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>1 joint paper</button></li>
+          <li><span class="co-name" lang="en">Yijun Zhang</span>
+            <button class="co-papers" type="button" data-author="Yijun Zhang" aria-label="Show 2 joint papers with Yijun Zhang" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>2 joint papers</button></li>
+          <li><a class="co-name" lang="en" href="https://faculty.sdu.edu.cn/zhangyiwei1/en/index/992742/list/index.htm" target="_blank" rel="noopener noreferrer">Yiwei Zhang<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+            <button class="co-papers" type="button" data-author="Yiwei Zhang" aria-label="Show 2 joint papers with Yiwei Zhang" aria-controls="papers" disabled><svg class="icon i-book" width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>2 joint papers</button></li>
+        </ul>
       </div>
     </section>
     <section id="talks" class="section" aria-labelledby="talks-title"><div class="wrap"><h2 id="talks-title"><span class="en" lang="en">Talks</span></h2>
@@ -1455,6 +1534,31 @@ License: SIL-1.1
     const info = Array.from(el.querySelectorAll('.paper-title, .authors, .venue'), node => node.textContent).join(' ');
     return normalize([info,year,volume,number,pages,doi,arxiv,doi ? 'IEEE TIT 期刊论文' : 'arXiv 预印本', '孙钰博'].join(' '));
   });
+  const collaborators = all('.co-papers');
+  const coFilter = $('#co-filter');
+  const coNames = new Set(collaborators.map(btn => btn.dataset.author));
+  const focusList = () => {
+    $('#publications-title').focus({preventScroll:true});
+    if (location.hash !== '#publications') location.hash = 'publications';
+    else $('#publications').scrollIntoView({block:'start'});
+  };
+  collaborators.forEach(btn => {
+    btn.disabled = false;
+    btn.addEventListener('click', () => {
+      year.value = '';
+      category = 'all';
+      search.value = btn.dataset.author;
+      expanded = true;
+      filterPapers();
+      focusList();
+    });
+  });
+  $('#clear-coauthor').addEventListener('click', () => {
+    search.value = year.value = '';
+    category = 'all';
+    refilter();
+    focusList();
+  });
   function filterPapers() {
     const terms = normalize(search.value).split(' ');
     const pool = papers.filter((el, i) =>
@@ -1468,6 +1572,9 @@ License: SIL-1.1
     const shown = expanded ? matched : matched.slice(0,limit);
     papers.forEach(el => el.hidden = !shown.includes(el));
     const n = matched.length;
+    coFilter.hidden = !coNames.has(search.value);
+    if (!coFilter.hidden) coFilter.querySelector('span').textContent =
+      say('与 ' + search.value + ' 合著的论文','Joint work with ' + search.value);
     $('#results-count').textContent = say('共 ' + n + ' 篇论文，当前显示 ' + shown.length + ' 篇', 'Showing ' + shown.length + ' of ' + n + ' publications');
     $('#empty').hidden = n !== 0;
     $('#more-box').hidden = n <= limit;
